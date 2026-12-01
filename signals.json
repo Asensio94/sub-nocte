@@ -1,7 +1,7 @@
 {
  "source": "sub-nocte",
  "version": 1,
- "generated": "2026-11-30T17:02Z",
+ "generated": "2026-12-01T23:59Z",
  "coverage": {
   "label": "Ciudades con radar meteorológico",
   "sites": [],
@@ -9,17 +9,17 @@
  },
  "signals": [
   {
-   "id": "Madrid-2026-11-30",
+   "id": "Madrid-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Madrid: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Madrid: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Madrid"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Madrid",
@@ -30,17 +30,17 @@
    }
   },
   {
-   "id": "Barcelona-2026-11-30",
+   "id": "Barcelona-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Barcelona: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Barcelona: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Barcelona"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Barcelona",
@@ -51,17 +51,17 @@
    }
   },
   {
-   "id": "Valencia-2026-11-30",
+   "id": "Valencia-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Valencia: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Valencia: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Valencia"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Valencia",
@@ -72,17 +72,17 @@
    }
   },
   {
-   "id": "Sevilla-2026-11-30",
+   "id": "Sevilla-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Sevilla: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Sevilla: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Sevilla"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Sevilla",
@@ -93,17 +93,17 @@
    }
   },
   {
-   "id": "Zaragoza-2026-11-30",
+   "id": "Zaragoza-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Zaragoza: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Zaragoza: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Zaragoza"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Zaragoza",
@@ -114,17 +114,17 @@
    }
   },
   {
-   "id": "Málaga-2026-11-30",
+   "id": "Málaga-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Málaga: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Málaga: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Málaga"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Málaga",
@@ -135,17 +135,17 @@
    }
   },
   {
-   "id": "Murcia-2026-11-30",
+   "id": "Murcia-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Murcia: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Murcia: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Murcia"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Murcia",
@@ -156,17 +156,17 @@
    }
   },
   {
-   "id": "Palma-2026-11-30",
+   "id": "Palma-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Palma: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Palma: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Palma"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Palma",
@@ -177,17 +177,17 @@
    }
   },
   {
-   "id": "Bilbao-2026-11-30",
+   "id": "Bilbao-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Bilbao: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Bilbao: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Bilbao"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Bilbao",
@@ -198,17 +198,17 @@
    }
   },
   {
-   "id": "Alicante-2026-11-30",
+   "id": "Alicante-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Alicante: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Alicante: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Alicante"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Alicante",
@@ -219,17 +219,17 @@
    }
   },
   {
-   "id": "Córdoba-2026-11-30",
+   "id": "Córdoba-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Córdoba: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Córdoba: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Córdoba"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Córdoba",
@@ -240,17 +240,17 @@
    }
   },
   {
-   "id": "Valladolid-2026-11-30",
+   "id": "Valladolid-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Valladolid: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Valladolid: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Valladolid"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Valladolid",
@@ -261,17 +261,17 @@
    }
   },
   {
-   "id": "Vigo-2026-11-30",
+   "id": "Vigo-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Vigo: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Vigo: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Vigo"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Vigo",
@@ -282,17 +282,17 @@
    }
   },
   {
-   "id": "Gijón-2026-11-30",
+   "id": "Gijón-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Gijón: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Gijón: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Gijón"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Gijón",
@@ -303,17 +303,17 @@
    }
   },
   {
-   "id": "Granada-2026-11-30",
+   "id": "Granada-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Granada: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Granada: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Granada"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Granada",
@@ -324,17 +324,17 @@
    }
   },
   {
-   "id": "Cáceres-2026-11-30",
+   "id": "Cáceres-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Cáceres: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Cáceres: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Cáceres"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Cáceres",
@@ -345,17 +345,17 @@
    }
   },
   {
-   "id": "Almería-2026-11-30",
+   "id": "Almería-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Almería: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Almería: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Almería"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Almería",
@@ -366,17 +366,17 @@
    }
   },
   {
-   "id": "Santander-2026-11-30",
+   "id": "Santander-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Santander: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Santander: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Santander"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Santander",
@@ -387,17 +387,17 @@
    }
   },
   {
-   "id": "Salamanca-2026-11-30",
+   "id": "Salamanca-2026-12-01",
    "kind": "migration",
-   "date": "2026-11-30",
-   "title": "Salamanca: migración nocturna baja prevista",
+   "date": "2026-12-01",
+   "title": "Salamanca: migración nocturna no threshold prevista",
    "url": "https://asensio94.github.io/sub-nocte/",
    "municipality_names": [
     "Salamanca"
    ],
    "precision": "radar",
    "deadline": null,
-   "status": "low",
+   "status": "no threshold",
    "value": null,
    "details": {
     "city": "Salamanca",
