@@ -51,3 +51,15 @@ def test_forecast_uses_a_short_timeout_and_backoff(monkeypatch):
     out = P.fetch_forecast_many([40.0], [-3.7], days=1, log=lambda *_: None)
     assert len(out) == 1
     assert seen == [P.FORECAST_TIMEOUT_S] * 2 and slept[0] == P.FORECAST_BACKOFF_S
+
+
+def test_the_archive_keeps_its_long_timeout(monkeypatch):
+    seen = []
+
+    def get(url, params, timeout):
+        seen.append(timeout)
+        return _Resp({"hourly": {"time": ["2026-10-20T00:00"]}})
+
+    monkeypatch.setattr(Wx.requests, "get", get)
+    Wx.fetch_hourly(40.0, -3.7, dt.date(2026, 10, 20), dt.date(2026, 10, 21))
+    assert seen == [300]   # multi-year archive downloads are slow; only forecasts get the short timeout
