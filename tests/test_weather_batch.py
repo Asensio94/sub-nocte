@@ -31,3 +31,23 @@ def test_many_points_go_in_batches_and_keep_their_order(monkeypatch):
     out = Wx.fetch_hourly_many(lats, [0.0] * len(lats), dt.date(2026, 10, 20), dt.date(2026, 10, 21))
     assert calls == [Wx.BATCH_POINTS, 1]   # the last point alone: Open-Meteo answers an object, not a list
     assert [round(f["lat"].iat[0], 2) for f in out] == [round(x, 2) for x in lats]
+
+
+def test_forecast_uses_a_short_timeout_and_backoff(monkeypatch):
+    from subnocte import forecast as P
+
+    seen, slept = [], []
+    answers = iter([Wx.requests.Timeout("no answer"), _Resp({"hourly": {"time": ["2026-10-20T00:00"]}})])
+
+    def get(url, params, timeout):
+        seen.append(timeout)
+        a = next(answers)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    monkeypatch.setattr(Wx.requests, "get", get)
+    monkeypatch.setattr(Wx.time, "sleep", slept.append)
+    out = P.fetch_forecast_many([40.0], [-3.7], days=1, log=lambda *_: None)
+    assert len(out) == 1
+    assert seen == [P.FORECAST_TIMEOUT_S] * 2 and slept[0] == P.FORECAST_BACKOFF_S
