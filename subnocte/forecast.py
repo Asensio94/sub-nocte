@@ -92,6 +92,13 @@ def fetch_archive(name: str, lat: float, lon: float, years: list[int], out_dir: 
                                url=ARCHIVE_LEVELS, hourly=HOURLY_ALL, delay_days=1, seasons_only=True)
 
 
+# The forecast endpoint answers in seconds. On the GitHub runner about one request in eight gets no answer at
+# all, and with the archive's 300 s timeout and 90 s backoff each of those cost 6.5 minutes (two thirds of the
+# daily run on 2026-12-17). The quota waits of a 429 are unchanged.
+FORECAST_TIMEOUT_S = 60
+FORECAST_BACKOFF_S = 10
+
+
 def fetch_forecast(lat: float, lon: float, days: int = FORECAST_DAYS, log=print) -> pd.DataFrame:
     """Hourly forecast of the coming days at the city's point.
 
@@ -100,7 +107,8 @@ def fetch_forecast(lat: float, lon: float, days: int = FORECAST_DAYS, log=print)
     """
     today = dt.datetime.now(dt.timezone.utc).date()
     return fetch_hourly(lat, lon, today - dt.timedelta(days=1), today + dt.timedelta(days=days),
-                        url=FORECAST, hourly=HOURLY_ALL, log=log)
+                        url=FORECAST, hourly=HOURLY_ALL, log=log, timeout=FORECAST_TIMEOUT_S,
+                        backoff=FORECAST_BACKOFF_S)
 
 
 def fetch_forecast_many(lats: list[float], lons: list[float], days: int = FORECAST_DAYS,
@@ -108,7 +116,8 @@ def fetch_forecast_many(lats: list[float], lons: list[float], days: int = FORECA
     """`fetch_forecast` for many points in a few requests, in the order given."""
     today = dt.datetime.now(dt.timezone.utc).date()
     return fetch_hourly_many(lats, lons, today - dt.timedelta(days=1), today + dt.timedelta(days=days),
-                             url=FORECAST, hourly=HOURLY_ALL, log=log)
+                             url=FORECAST, hourly=HOURLY_ALL, log=log, timeout=FORECAST_TIMEOUT_S,
+                             backoff=FORECAST_BACKOFF_S)
 
 
 def load_models(data_dir: Path) -> tuple:

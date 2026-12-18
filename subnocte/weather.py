@@ -62,7 +62,7 @@ def _chunks(years: list[int], maximum: int) -> list[tuple[int, int]]:
     return chunks
 
 
-def _get_hourly(url: str, params: dict, log=print, timeout: int = 300) -> dict | list:
+def _get_hourly(url: str, params: dict, log=print, timeout: int = 300, backoff: int = BACKOFF_S) -> dict | list:
     """One Open-Meteo request with the retry policy below; a list of answers when it asks for several points."""
     for attempt in range(RETRIES):
         try:
@@ -85,7 +85,7 @@ def _get_hourly(url: str, params: dict, log=print, timeout: int = 300) -> dict |
             if "hourly api request limit" in msg or ("429" in msg and attempt >= 1):
                 wait = _until_next_hour()
             else:
-                wait = min(BACKOFF_S * (attempt + 1), BACKOFF_MAX_S)
+                wait = min(backoff * (attempt + 1), BACKOFF_MAX_S)
             log(f"  Open-Meteo: {e}; retrying in {wait} s")
             time.sleep(wait)
 
@@ -102,12 +102,15 @@ def _params(start: dt.date, end: dt.date, hourly: list[str] | None) -> dict:
 
 
 def fetch_hourly(lat: float, lon: float, start: dt.date, end: dt.date, url: str = ARCHIVE,
-                 hourly: list[str] | None = None, log=print) -> pd.DataFrame:
-    return _frame(_get_hourly(url, {"latitude": lat, "longitude": lon, **_params(start, end, hourly)}, log=log))
+                 hourly: list[str] | None = None, log=print, timeout: int = 300,
+                 backoff: int = BACKOFF_S) -> pd.DataFrame:
+    return _frame(_get_hourly(url, {"latitude": lat, "longitude": lon, **_params(start, end, hourly)}, log=log,
+                              timeout=timeout, backoff=backoff))
 
 
 def fetch_hourly_many(lats: list[float], lons: list[float], start: dt.date, end: dt.date, url: str = ARCHIVE,
-                      hourly: list[str] | None = None, log=print) -> list[pd.DataFrame]:
+                      hourly: list[str] | None = None, log=print, timeout: int = 120,
+                      backoff: int = BACKOFF_S) -> list[pd.DataFrame]:
     """The same for many points, BATCH_POINTS per request, in the order given.
 
     One request per point is what timed out the wind step on the shared GitHub runner: 151 zones, each one a
@@ -118,7 +121,7 @@ def fetch_hourly_many(lats: list[float], lons: list[float], start: dt.date, end:
         la, lo = lats[i:i + BATCH_POINTS], lons[i:i + BATCH_POINTS]
         j = _get_hourly(url, {"latitude": ",".join(f"{x:.4f}" for x in la),
                               "longitude": ",".join(f"{x:.4f}" for x in lo), **_params(start, end, hourly)},
-                        log=log, timeout=120)
+                        log=log, timeout=timeout, backoff=backoff)
         out += [_frame(x) for x in (j if isinstance(j, list) else [j])]
         time.sleep(PAUSE_S)
     return out

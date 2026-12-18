@@ -435,10 +435,9 @@ def phase3(days: int = 7, cache: bool = False):
         rprint(f"forecast reused from {raw}")
     else:
         parts = []
-        for name, country, lat, lon in CITIES:
-            if name not in with_threshold:
-                continue
-            h = P.fetch_forecast(lat, lon, days, log=rprint)
+        cities = [c for c in CITIES if c[0] in with_threshold]
+        hs = P.fetch_forecast_many([c[2] for c in cities], [c[3] for c in cities], days, log=rprint)
+        for (name, country, lat, lon), h in zip(cities, hs):
             r = P.features(name, lat, lon, h)
             if r.empty:
                 rprint(f"  {name}: the forecast covers no complete night")
