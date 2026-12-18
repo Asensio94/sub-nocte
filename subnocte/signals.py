@@ -2,7 +2,8 @@
 
 The format is the sibling projects' contract
 (https://github.com/Asensio94/estado-iba/blob/main/CONTRATO.md). Only the first night still to
-come is sent, one signal per city; the hub turns the city name into its INE code.
+come is sent, one signal per city; the hub turns the city name into its INE code. Outside the
+migration seasons there is no threshold to rate a night against, so those nights send nothing.
 """
 
 from __future__ import annotations
@@ -21,7 +22,7 @@ def build(fc: pd.DataFrame | None, today: dt.date, generated: dt.datetime) -> di
     signals = []
     if fc is not None and not fc.empty:
         nights = pd.to_datetime(fc["night"]).dt.date
-        rows = fc[(fc["country"] == "ES") & (nights >= today)]
+        rows = fc[(fc["country"] == "ES") & (nights >= today) & fc["level"].isin(list(LEVEL_ES))]
         if not rows.empty:
             first = pd.to_datetime(rows["night"]).dt.date.min()
             rows = rows[pd.to_datetime(rows["night"]).dt.date == first]
@@ -32,7 +33,7 @@ def build(fc: pd.DataFrame | None, today: dt.date, generated: dt.datetime) -> di
                 details["point"] = [round(float(r.lon), 4), round(float(r.lat), 4)]
             signals.append({
                 "id": f"{r.city}-{night}", "kind": "migration", "date": night,
-                "title": f"{r.city}: migración nocturna {LEVEL_ES.get(r.level, r.level)} prevista",
+                "title": f"{r.city}: migración nocturna {LEVEL_ES[r.level]} prevista",
                 "url": PAGE, "municipality_names": [r.city], "precision": "radar",
                 "deadline": None, "status": r.level, "value": None, "details": details,
             })

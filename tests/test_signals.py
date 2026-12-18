@@ -33,3 +33,10 @@ def test_first_coming_night_in_spain():
 def test_no_forecast_still_writes_a_valid_file(tmp_path):
     assert S.write(None, tmp_path / "signals.json", NOW) == 0
     assert '"signals": []' in (tmp_path / "signals.json").read_text(encoding="utf-8")
+
+
+def test_off_season_sends_nothing():
+    fc = _fc().assign(level="no threshold")
+    fc.loc[fc["city"] == "Sevilla", "level"] = "low"
+    assert [s["id"] for s in S.build(fc, NOW.date(), NOW)["signals"]] == ["Sevilla-2026-10-15"]
+    assert S.build(_fc().assign(level="no threshold"), NOW.date(), NOW)["signals"] == []
