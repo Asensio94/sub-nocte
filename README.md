@@ -71,11 +71,16 @@ Estado a 3 de septiembre de 2026, por fases:
   0,4-0,5. Limitación: solo hay datos en 6 capas (unos 1.000 m sobre la antena) y hace falta el filtro de insectos
   con viento (fase 2). Informe: `output/phase0.html`.
 - **Fase 1 completada: histórico 2016-2026 de España, Portugal y Francia.** 105.684 noches en 56 radares
-  (`data/nightly/`), climatologías por día del año y umbrales P70/P90 por radar y temporada (`data/thresholds.csv`),
-  y 25 de 29 ciudades candidatas con un radar utilizable entre 5 y 100 km (`data/cities.csv`). Las series
-  francesas de 10-11 años son la base para entrenar el modelo. Informe: `output/phase1.html`.
+  (`data/nightly/`), de las que 93.289 entran en las climatologías por día del año y en los umbrales P70/P90 por
+  radar y temporada (`data/thresholds.csv`): se excluyen las 12.395 noches de los radares españoles anteriores al
+  25 de enero de 2021, en las que AEMET filtraba las aves (ver «Límites»). 25 de 29 ciudades candidatas tienen un
+  radar utilizable entre 5 y 100 km (`data/cities.csv`). Las series francesas de 10-11 años son la base para
+  entrenar el modelo. Informe: `output/phase1.html`.
 - Comprobación de coherencia: el 10 % de noches más intensas concentra el 50-55 % del paso estacional en
-  España, Portugal y Francia, el mismo valor que Horton et al. (2021) midieron en Estados Unidos (54 %).
+  Portugal y Francia, el mismo valor que Horton et al. (2021) midieron en Estados Unidos (54 %). En España, sin
+  los años filtrados, baja al 20-40 %: el paso sale demasiado repartido, lo que apunta a un fondo no biológico
+  (insectos, ecos fijos) en la red de 2021 en adelante; en diciembre y enero la mediana no baja de 0,5-2,8
+  aves/km².
 - **Fase 2 completada: la meteorología anticipa las noches de paso fuerte, pero con calidad muy desigual según
   el radar.** 31.217 noches de 55 radares (2021-2026, los años con viento en la capa de vuelo), 37 variables.
   Informe: `output/phase2.html`.
@@ -103,7 +108,9 @@ Estado a 3 de septiembre de 2026, por fases:
   dio: orden de las noches acertado de forma débil pero consistente, tamaño infravalorado unas tres veces, y un
   aviso que en pleno pico se disparaba demasiado, que es lo que llevó a los umbrales móviles.
 
-No hay ningún análisis publicado sobre los radares españoles renovados; esta validación es propia.
+No hay ningún análisis publicado sobre los radares españoles renovados; esta validación es propia. Sobre la red
+antigua sí hay un precedente: el informe de estancia de Weisshaupt (2016) para la red europea ENRAM, que no pudo
+sacar migración de los radares de Oviedo y Jata (ver «Límites»).
 
 ## Límites
 
@@ -138,6 +145,23 @@ No hay ningún análisis publicado sobre los radares españoles renovados; esta 
   de la mitad de las capas con aves en primavera y verano, y casi nunca en invierno. Aun así, muchas noches no
   llegan al 50 % de la densidad con velocidad que exige el MTR (`ff_frac`, ver abajo). **Pendiente preguntar a
   Aloft** si el Doppler está en los volúmenes de origen y si se puede reprocesar 2021-2026.
+
+### Años en los que AEMET filtraba las aves (2017 a enero de 2021)
+
+Weisshaupt (2016, [informe de estancia ENRAM](https://enram.eu/assets/documents/2016_STSM_Report_FINAL_nadja.pdf))
+pasó vol2bird sobre los radares de Oviedo y Jata en la primavera de 2015 y no vio casi migración: AEMET exportaba
+los volúmenes con un filtro que elimina todo eco no precipitante, aves incluidas, y no podía dar datos sin filtrar.
+En el archivo de Aloft se ve lo mismo: hasta el 24 de enero de 2021 la mediana del VID en temporada de paso es de
+0,0-0,3 aves/km² en los radares antiguos (15 con datos), y el 25 de enero salta a la vez
+en los 13 que estaban emitiendo (2-5 aves/km² en primavera).
+Ese mismo día desaparece casi toda la velocidad (`ff_frac` pasa de 0,5-0,8 a menos de 0,2), lo que apunta a un
+cambio en lo que AEMET envía a OPERA, no a las aves.
+
+Esas noches se descartan al cargar las tablas nocturnas (`EXCLUDED_PERIODS` en `subnocte/history.py`). Con ellas, la
+climatología española salía hundida: el P90 de VID sube un 15-95 % al quitarlas, y los umbrales de MTR de la red
+antigua, que salían solo de los años filtrados, desaparecen. El modelo de la fase 2 con viento en altura y el de la
+fase 3 usan noches desde 2021, así que no cambian sus filas, pero la fase 2 lee la climatología como variable y
+**hay que reentrenarla** para que sus cifras reflejen este cambio.
 
 ### Recreación de la noche
 
@@ -250,7 +274,9 @@ primavera.
   lo que más margen de mejora tiene.
 - Avisos por Telegram.
 - Cambiar la capa de luz a VIIRS.
-- Consultar a AEMET por el techo de altura y a Aloft por la velocidad ausente (ver «Límites»).
+- Consultar a AEMET por el techo de altura y por qué cambió el envío a OPERA el 25 de enero de 2021, y a Aloft por
+  la velocidad ausente (ver «Límites»).
+- Reentrenar la fase 2 con la climatología corregida (necesita volver a bajar la meteorología de superficie).
 - Conseguir datos con pocas horas de retraso: propuesta a SEO/BirdLife y AEMET ([español](docs/proposal/proposal_es.md))
   y a Aloft y OPERA ([English](docs/proposal/proposal_en.md)).
 

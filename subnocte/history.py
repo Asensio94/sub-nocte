@@ -83,13 +83,34 @@ def without_nights(out_dir: Path) -> set[tuple[str, int]]:
     return {(r.radar, int(r.year)) for r in d.itertuples()}
 
 
-def load_all_nightly(nightly_dir: Path) -> pd.DataFrame:
+# Periods in which the published profiles cannot see birds because of upstream processing. Nights inside them
+# are dropped before any climatology, threshold or model, since they would read as "no migration".
+# (radar prefix, first night excluded or None, first night kept)
+EXCLUDED_PERIODS = [
+    # AEMET exported its volumes with a non-precipitation echo removal filter, which also removes birds
+    # (Weisshaupt 2016, ENRAM STSM report, Oviedo and Jata radars, spring 2015). In the Aloft archive every
+    # Spanish radar steps up at once on 2021-01-25: median migration-season VID goes from 0.0-0.3 to 2-5 birds/km².
+    ("es", None, "2021-01-25"),
+]
+
+
+def drop_excluded(df: pd.DataFrame) -> pd.DataFrame:
+    keep = pd.Series(True, index=df.index)
+    for prefix, start, end in EXCLUDED_PERIODS:
+        bad = df["radar"].str.startswith(prefix) & (df["night"] < pd.Timestamp(end))
+        if start is not None:
+            bad &= df["night"] >= pd.Timestamp(start)
+        keep &= ~bad
+    return df[keep].reset_index(drop=True)
+
+
+def load_all_nightly(nightly_dir: Path, exclude: bool = True) -> pd.DataFrame:
     files = [p for p in nightly_dir.glob("*.parquet") if not p.name.endswith("_profiles.parquet")]
     if not files:
         return pd.DataFrame()
     df = pd.concat([pd.read_parquet(p) for p in files], ignore_index=True)
     df["night"] = pd.to_datetime(df["night"])
-    return df
+    return drop_excluded(df) if exclude else df
 
 
 def climatology_doy(nightly: pd.DataFrame, window: int = WINDOW_DAYS, min_n: int = 20,

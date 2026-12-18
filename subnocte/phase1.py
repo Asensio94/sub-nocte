@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .history import SEASONS
+from .report import embed_images
 
 
 LABEL = {"mtr_night": "night MTR (birds/km/night)", "vid_night": "night VID (birds/km²)"}
@@ -108,3 +109,4 @@ def write_report(th: pd.DataFrame, doy: pd.DataFrame, nightly: pd.DataFrame, fig
         if f.exists():
             parts.append(f"<img src='{f.name}' alt='{f.stem}'>")
     out.write_text("\n".join(parts), encoding="utf-8")
+    embed_images(out)  # self-contained: the PNGs are not versioned
