@@ -159,9 +159,13 @@ cambio en lo que AEMET envía a OPERA, no a las aves.
 
 Esas noches se descartan al cargar las tablas nocturnas (`EXCLUDED_PERIODS` en `subnocte/history.py`). Con ellas, la
 climatología española salía hundida: el P90 de VID sube un 15-95 % al quitarlas, y los umbrales de MTR de la red
-antigua, que salían solo de los años filtrados, desaparecen. El modelo de la fase 2 con viento en altura y el de la
-fase 3 usan noches desde 2021, así que no cambian sus filas, pero la fase 2 lee la climatología como variable y
-**hay que reentrenarla** para que sus cifras reflejen este cambio.
+antigua, que salían solo de los años filtrados, desaparecen. Los modelos de la fase 2 y de la fase 3 usan noches
+desde 2021 (las que tienen viento en altura), así que tienen las mismas filas y el mismo reparto de clases. Además,
+la validación recalcula la climatología dentro de cada pliegue. Rehecha con la exclusión y sin ella, sus métricas
+son idénticas: área bajo la curva, correlación, R² y acierto. Solo cambia la referencia «solo climatología» al
+dejar fuera cada uno de los 14 radares antiguos, que lee la climatología del fichero. Con los años filtrados su R²
+salía entre −0,5 y −14,7; sin ellos, entre 0,07 y 0,39. Un modelo nuevo de la fase 2 sí cambiaría al reentrenarse,
+porque lee la climatología del fichero, pero no es el que publica la web.
 
 ### Recreación de la noche
 
@@ -276,7 +280,6 @@ primavera.
 - Cambiar la capa de luz a VIIRS.
 - Consultar a AEMET por el techo de altura y por qué cambió el envío a OPERA el 25 de enero de 2021, y a Aloft por
   la velocidad ausente (ver «Límites»).
-- Reentrenar la fase 2 con la climatología corregida (necesita volver a bajar la meteorología de superficie).
 - Conseguir datos con pocas horas de retraso: propuesta a SEO/BirdLife y AEMET ([español](docs/proposal/proposal_es.md))
   y a Aloft y OPERA ([English](docs/proposal/proposal_en.md)).
 
